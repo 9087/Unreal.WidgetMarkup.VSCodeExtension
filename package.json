@@ -1,0 +1,82 @@
+{
+  "name": "unreal-widget-markup",
+  "displayName": "Unreal Widget Markup",
+  "description": "Unreal Widget Markup Language Extension",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.52.0"
+  },
+  "main": "./out/Extension.js",
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "unrealwidgetmarkup",
+        "aliases": [
+          "Unreal Widget Markup"
+        ],
+        "extensions": [
+          ".unrealwidgetmarkup"
+        ],
+        "configuration": "./language/language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "unrealwidgetmarkup",
+        "scopeName": "text.xml.unrealwidgetmarkup",
+        "path": "./language/tmlanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Unreal Widget Markup",
+      "properties": {
+        "unreal-widget-markup.intellisenseDataPath": {
+          "type":"string",
+          "default": "C:/PROJECTS/VSCode.UnrealWidgetMarkup/types.json",
+          "title": "Intellisense JSON Data Path",
+          "description": "A JSON file for intellisense can be generated in Unreal via the `WidgetMarkup.GenerateIntellisenseData` command of the WidgetMarkup plugin.",
+          "scope": "resource",
+          "editPresentation": "file",
+          "editPresentationOptions": {
+            "filters": {
+              "Config Files": ["json"],
+              "All Files": ["*"]
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^8.2.2",
+    "@types/node": "^12.12.0",
+    "@types/vscode": "^1.52.0",
+    "@typescript-eslint/eslint-plugin": "^4.23.0",
+    "@typescript-eslint/parser": "^4.23.0",
+    "eslint": "^7.26.0",
+    "mocha": "^8.3.2",
+    "typescript": "^4.3.2"
+  },
+  "dependencies": {
+    "@rgrove/parse-xml": "^4.2.0",
+    "@xmldom/xmldom": "^0.8.11",
+    "class-transformer": "^0.5.1",
+    "fs": "^0.0.1-security",
+    "reflect-metadata": "^0.2.2",
+    "vscode-languageclient": "^7.0.0",
+    "vscode-languageserver": "^7.0.0",
+    "vscode-languageserver-textdocument": "^1.0.1",
+    "vscode-uri": "^3.1.0"
+  }
+}
